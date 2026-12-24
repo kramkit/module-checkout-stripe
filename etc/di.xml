@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="KramKit\Checkout\Model\HostedMethods">
+        <arguments>
+            <argument name="guidancePaths" xsi:type="array">
+                <item name="stripe_checkout" xsi:type="string">kramkit_checkout/payment_guidance/stripe</item>
+            </argument>
+            <argument name="continuations" xsi:type="array">
+                <item name="stripe_checkout" xsi:type="object">KramKit\CheckoutStripe\Model\StripeContinuation</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="KramKit\CheckoutStripe\Model\StripeContinuation">
+        <arguments>
+            <argument name="stripeQuote" xsi:type="object">StripeIntegration\Payments\Helper\Quote\Proxy</argument>
+            <argument name="stripeSession" xsi:type="object">StripeIntegration\Payments\Helper\CheckoutSession\Proxy</argument>
+            <argument name="handoff" xsi:type="object">KramKit\CheckoutStripe\Model\Handoff\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="KramKit\CheckoutStripe\Observer\BindOrder">
+        <arguments>
+            <argument name="handoff" xsi:type="object">KramKit\CheckoutStripe\Model\Handoff\Proxy</argument>
+        </arguments>
+    </type>
+</config>
