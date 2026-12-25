@@ -4,6 +4,14 @@ Optional add-on for KramKit Checkout 0.6.2 or a later 0.6 release and the offici
 
 The connector creates the Stripe Checkout Session when Magento places the order. The add-on uses a single-use handoff tied to the shopper's Magento session and order. The handoff adds no storefront scripts, card fields, or additional Stripe API requests. Stripe's connector continues to handle the return from payment, cancellation, refunds, webhooks, and order status.
 
+## Install with Composer
+
+This release candidate is for staging and provider sandbox testing. From your staging Magento project root, install the exact candidate with Composer.
+
+```sh
+composer require 'kramkit/module-checkout-stripe:0.1.0-rc.1'
+```
+
 ## Requirements
 
 - KramKit Checkout 0.6.2 or a later 0.6 release and its Magento and PHP requirements.
